@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skin Clinic - Chẩn đoán & Phác đồ</title>
+    <!-- Liên kết đến file CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Màn hình chờ -->
+    <div id="robot-greeting">
+      <div class="robot-icon">🤖</div>
+      <h2 style="border: none; color: var(--text)">Xin chào!</h2>
+      <p style="color: #7f8c8d">Hệ thống đang chuẩn bị hồ sơ...</p>
+    </div>
+
+    <div class="app-container" id="app">
+      <!-- Bước 1: Nền da -->
+      <div class="step active" id="step1">
+        <h2>Bước 1: Nền da cơ bản</h2>
+        <p class="desc">
+          Xác định đúng loại da để chọn chuẩn kết cấu sản phẩm.
+        </p>
+        <label class="box-option"
+          ><input type="radio" name="skinType" value="Dầu" /> Da Dầu / Hỗn hợp
+          thiên dầu</label
+        >
+        <label class="box-option"
+          ><input type="radio" name="skinType" value="Khô" /> Da Khô / Hỗn hợp
+          thiên khô</label
+        >
+        <label class="box-option"
+          ><input type="radio" name="skinType" value="Nhạy cảm" /> Da Nhạy cảm
+          (Dễ mẩn đỏ)</label
+        >
+        <div class="btn-group">
+          <button class="btn-primary" onclick="nextStep(2)">Tiếp theo ➔</button>
+        </div>
+      </div>
+
+      <!-- Bước 2: Tình trạng -->
+      <div class="step" id="step2">
+        <h2>Bước 2: Tình trạng hiện tại</h2>
+        <p class="desc">Bạn có thể chọn nhiều vấn đề cùng lúc.</p>
+        <label class="box-option"
+          ><input type="checkbox" value="Mụn viêm" /> Mụn sưng viêm, mưng
+          mủ</label
+        >
+        <label class="box-option"
+          ><input type="checkbox" value="Mụn ẩn" /> Mụn ẩn, sần sùi dưới
+          da</label
+        >
+        <label class="box-option"
+          ><input type="checkbox" value="Mụn đầu đen" /> Mụn đầu đen, sợi bã
+          nhờn</label
+        >
+        <label class="box-option"
+          ><input type="checkbox" value="Lỗ chân lông" /> Lỗ chân lông to</label
+        >
+        <label class="box-option"
+          ><input type="checkbox" value="Thâm đỏ" /> Thâm đỏ (PIE) sau
+          mụn</label
+        >
+        <label class="box-option"
+          ><input type="checkbox" value="Thâm đen" /> Thâm đen (PIH) sau
+          mụn</label
+        >
+        <label class="box-option"
+          ><input type="checkbox" value="Sạm nám" /> Sạm, nám, tàn nhang</label
+        >
+        <label class="box-option"
+          ><input type="checkbox" value="Sẹo rỗ" /> Sẹo rỗ, sẹo lõm</label
+        >
+        <div class="btn-group">
+          <button class="btn-back" onclick="prevStep(1)">⬅ Quay lại</button>
+          <button class="btn-primary" onclick="nextStep(3)">Tiếp theo ➔</button>
+        </div>
+      </div>
+
+      <!-- Bước 3: Thói quen -->
+      <div class="step" id="step3">
+        <h2>Bước 3: Thói quen sinh hoạt</h2>
+        <p class="desc">Yếu tố quyết định cách chọn tẩy trang và dưỡng ẩm.</p>
+        <h4 class="sub-heading">Môi trường hoạt động:</h4>
+        <label class="box-option"
+          ><input type="radio" name="env" value="Máy lạnh" /> Trong nhà / Phòng
+          máy lạnh</label
+        >
+        <label class="box-option"
+          ><input type="radio" name="env" value="Ngoài trời" /> Ngoài trời / Di
+          chuyển nhiều</label
+        >
+
+        <h4 class="sub-heading" style="margin-top: 15px">
+          Trang điểm & Chống nắng:
+        </h4>
+        <label class="box-option"
+          ><input type="radio" name="makeup" value="Mặt mộc" /> Hoàn toàn mặt
+          mộc (Không KCN)</label
+        >
+        <label class="box-option"
+          ><input type="radio" name="makeup" value="KCN cơ bản" /> Chỉ dùng KCN
+          cơ bản (Dễ rửa)</label
+        >
+        <label class="box-option"
+          ><input type="radio" name="makeup" value="Kháng nước" /> Dùng KCN
+          kháng nước / Makeup nhẹ</label
+        >
+        <label class="box-option"
+          ><input type="radio" name="makeup" value="Makeup đậm" /> Thường xuyên
+          makeup đậm</label
+        >
+
+        <div class="btn-group">
+          <button class="btn-back" onclick="prevStep(2)">⬅ Quay lại</button>
+          <button class="btn-primary" onclick="nextStep(4)">Tiếp theo ➔</button>
+        </div>
+      </div>
+
+      <!-- Bước 4: Sản phẩm -->
+      <div class="step" id="step4">
+        <h2>Bước 4: Dữ liệu phân tích</h2>
+        <p class="desc">Cung cấp dữ liệu để hệ thống thẩm định.</p>
+        <label class="bold-label">📷 Tải ảnh hoặc Chụp trực tiếp:</label>
+        <input type="file" accept="image/*" capture="camera" />
+        <label class="bold-label"
+          >🧴 Sản phẩm đang dùng (Rất quan trọng):</label
+        >
+        <textarea
+          id="user-products"
+          placeholder="VD: Dầu tẩy trang Hada Labo, Nivea, Vaseline, Derma Forte, BHA 2%, Timeless B5..."
+        ></textarea>
+
+        <div class="btn-group">
+          <button class="btn-back" onclick="prevStep(3)">⬅ Quay lại</button>
+          <button class="btn-primary" onclick="generateExpertRoutine()">
+            Phân tích Phác đồ
+          </button>
+        </div>
+      </div>
+
+      <!-- Kết quả tự động -->
+      <div class="step" id="result-step">
+        <h2>📋 Phác Đồ Chuyên Sâu</h2>
+        <div id="dynamic-content"></div>
+        <p class="disclaimer">
+          *Tuyên bố miễn trừ trách nhiệm: Phác đồ này được thiết lập tự động.
+          Nếu da có biểu hiện kích ứng mạnh, viêm nhiễm nặng rỉ dịch, vui lòng
+          thăm khám trực tiếp tại bác sĩ da liễu.
+        </p>
+        <button
+          class="btn-back"
+          style="width: 100%; margin-top: 10px"
+          onclick="location.reload()"
+        >
+          Thiết lập hồ sơ mới
+        </button>
+      </div>
+    </div>
+
+    <!-- Liên kết đến file JavaScript (Đặt ở cuối để load giao diện trước) -->
+    <script src="script.js"></script>
+  </body>
+</html>
